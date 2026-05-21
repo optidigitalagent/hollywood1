@@ -1,0 +1,1354 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Beauty Studio Hollywood — салон краси, Запоріжжя</title>
+<meta name="description" content="Beauty Studio Hollywood — авторський салон краси у Запоріжжі. Манікюр, волосся, брови, косметологія, перманент. Запис онлайн." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600&family=Manrope:wght@300;400;500;600;700&family=Unbounded:wght@300;400;500;700&display=swap" rel="stylesheet" />
+<style>
+/* ───────────────────────── TOKENS ───────────────────────── */
+:root{
+  --paper:        #f2ead6;   /* warm cream */
+  --paper-2:      #ece2c8;   /* deeper cream */
+  --ink:          #1a0e0c;   /* near-black warm */
+  --oxblood:      #4a1822;   /* primary brand */
+  --oxblood-2:    #6a2532;
+  --gold:         #b8893d;
+  --gold-soft:    #d9b277;
+  --blush:        #e6c8b5;
+  --rouge:        #8a2a39;
+  --line:         rgba(26,14,12,.18);
+  --line-2:       rgba(26,14,12,.34);
+
+  --serif:        "Cormorant", "Cormorant Garamond", "Times New Roman", serif;
+  --sans:         "Manrope", system-ui, sans-serif;
+  --mono:         "Unbounded", "Manrope", sans-serif;
+
+  --max:          1320px;
+  --gut:          clamp(20px, 4vw, 56px);
+}
+
+*{box-sizing:border-box; margin:0; padding:0;}
+html,body{background:var(--paper); color:var(--ink); -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;}
+body{
+  font-family:var(--sans);
+  font-size:16px;
+  line-height:1.55;
+  overflow-x:hidden;
+  background:
+    radial-gradient(1200px 600px at 90% -10%, rgba(184,137,61,.10), transparent 60%),
+    radial-gradient(900px 500px at -10% 110%, rgba(74,24,34,.10), transparent 60%),
+    var(--paper);
+}
+/* fine paper grain */
+body::before{
+  content:""; position:fixed; inset:0; pointer-events:none; z-index:1;
+  background-image: radial-gradient(rgba(26,14,12,.07) 1px, transparent 1px);
+  background-size: 3px 3px;
+  mix-blend-mode: multiply;
+  opacity:.35;
+}
+img{max-width:100%; display:block;}
+a{color:inherit; text-decoration:none;}
+button{font:inherit; color:inherit; background:none; border:0; cursor:pointer;}
+
+/* ───────────────────────── PRIMITIVES ───────────────────── */
+.wrap{max-width:var(--max); margin:0 auto; padding:0 var(--gut); position:relative;}
+.eyebrow{
+  font-family:var(--mono);
+  font-weight:400;
+  font-size:11px;
+  letter-spacing:.32em;
+  text-transform:uppercase;
+  color:var(--oxblood);
+}
+.eyebrow .dot{display:inline-block; width:5px; height:5px; background:currentColor; border-radius:50%; vertical-align:middle; margin:0 .8em;}
+.rule{height:1px; background:var(--line); border:0;}
+.rule-double{
+  height:5px; border:0;
+  background:
+    linear-gradient(var(--ink),var(--ink)) top/100% 1px no-repeat,
+    linear-gradient(var(--ink),var(--ink)) bottom/100% 1px no-repeat;
+}
+h1,h2,h3,h4{font-family:var(--serif); font-weight:500; color:var(--ink); letter-spacing:-.01em;}
+em, .it{font-family:var(--serif); font-style:italic; font-weight:400;}
+
+/* reveal */
+.reveal{opacity:0; transform:translateY(22px); transition: opacity 1s cubic-bezier(.2,.7,.2,1), transform 1s cubic-bezier(.2,.7,.2,1);}
+.reveal.in{opacity:1; transform:none;}
+.reveal.d1{transition-delay:.08s;} .reveal.d2{transition-delay:.16s;} .reveal.d3{transition-delay:.24s;} .reveal.d4{transition-delay:.32s;} .reveal.d5{transition-delay:.40s;}
+
+/* ─────────────────────────  MARQUEE TICKER  ─────────────────────── */
+.ticker{
+  position:relative; z-index:5;
+  background:var(--ink); color:var(--paper);
+  border-bottom:1px solid #000;
+  overflow:hidden;
+}
+.ticker .track{
+  display:flex; gap:2.6em; align-items:center;
+  padding:10px 0;
+  white-space:nowrap;
+  animation: ticker 38s linear infinite;
+  font-family:var(--mono);
+  font-size:11px;
+  letter-spacing:.30em;
+  text-transform:uppercase;
+  color:var(--paper);
+}
+.ticker .track span{display:inline-flex; align-items:center; gap:1.4em;}
+.ticker .track .star{color:var(--gold-soft);}
+@keyframes ticker{from{transform:translateX(0)} to{transform:translateX(-50%)}}
+
+/* ─────────────────────────  NAV  ────────────────────────── */
+.nav{
+  position:sticky; top:0; z-index:40;
+  background:rgba(242,234,214,.86);
+  backdrop-filter: blur(10px) saturate(120%);
+  -webkit-backdrop-filter: blur(10px) saturate(120%);
+  border-bottom:1px solid var(--line);
+}
+.nav .row{
+  display:flex; align-items:center; justify-content:space-between;
+  padding:18px 0;
+}
+.brand{display:flex; align-items:center; gap:14px;}
+.brand .seal{
+  width:42px; height:42px; border-radius:50%;
+  border:1px solid var(--ink);
+  display:grid; place-items:center;
+  font-family:var(--serif); font-style:italic; font-size:22px; color:var(--oxblood);
+  position:relative;
+}
+.brand .seal::before, .brand .seal::after{
+  content:""; position:absolute; inset:3px; border-radius:50%;
+  border:1px dashed rgba(26,14,12,.4);
+}
+.brand .seal::after{inset:-6px; border:1px solid var(--line); border-style:dotted;}
+.brand .word{line-height:1;}
+.brand .word b{display:block; font-family:var(--serif); font-weight:500; font-size:20px; letter-spacing:.02em;}
+.brand .word small{display:block; font-family:var(--mono); font-size:9px; letter-spacing:.34em; text-transform:uppercase; color:var(--oxblood); margin-top:4px;}
+.menu{display:flex; gap:30px; align-items:center;}
+.menu a{
+  font-family:var(--mono); font-size:11px; letter-spacing:.24em; text-transform:uppercase;
+  color:var(--ink); position:relative; padding:6px 0;
+}
+.menu a::after{
+  content:""; position:absolute; left:0; right:0; bottom:0; height:1px;
+  background:var(--oxblood); transform:scaleX(0); transform-origin:left; transition:transform .4s ease;
+}
+.menu a:hover::after{transform:scaleX(1);}
+.menu a:hover{color:var(--oxblood);}
+.cta{
+  display:inline-flex; align-items:center; gap:10px;
+  background:var(--ink); color:var(--paper);
+  padding:12px 18px; border-radius:999px;
+  font-family:var(--mono); font-size:10.5px; letter-spacing:.26em; text-transform:uppercase;
+  transition:background .3s ease, transform .3s ease;
+}
+.cta:hover{background:var(--oxblood); transform:translateY(-1px);}
+.cta .arrow{width:14px; height:1px; background:currentColor; position:relative;}
+.cta .arrow::after{content:""; position:absolute; right:0; top:-3px; width:7px; height:7px; border-top:1px solid currentColor; border-right:1px solid currentColor; transform:rotate(45deg);}
+.burger{display:none;}
+
+@media (max-width: 880px){
+  .menu{display:none;}
+  .nav .cta{padding:10px 14px; font-size:10px;}
+}
+
+/* ─────────────────────────  HERO  ────────────────────────── */
+.hero{
+  position:relative;
+  padding: clamp(30px,5vw,60px) 0 clamp(40px,6vw,80px);
+  overflow:hidden;
+}
+.hero .grid{
+  display:grid;
+  grid-template-columns: 1fr 360px;
+  gap: clamp(24px, 4vw, 60px);
+  align-items:end;
+}
+.hero .meta-top{
+  display:flex; justify-content:space-between; align-items:center;
+  padding-bottom:18px; border-bottom:1px solid var(--line);
+  margin-bottom: clamp(20px, 4vw, 36px);
+}
+.hero .meta-top .l, .hero .meta-top .r{display:flex; gap:24px; flex-wrap:wrap;}
+.hero .meta-top span{font-family:var(--mono); font-size:10.5px; letter-spacing:.28em; text-transform:uppercase; color:var(--ink);}
+.hero h1{
+  font-family:var(--serif);
+  font-weight:500;
+  font-size: clamp(80px, 16vw, 240px);
+  line-height: .82;
+  letter-spacing: -.04em;
+  color:var(--ink);
+  position:relative;
+}
+.hero h1 .it{
+  display:block;
+  font-style:italic; font-weight:400;
+  color:var(--oxblood);
+  font-size: .55em;
+  letter-spacing: -.01em;
+  line-height: 1;
+  margin-top: .08em;
+  margin-left: .15em;
+}
+.hero h1 .star{
+  display:inline-block;
+  font-size:.32em;
+  color:var(--gold);
+  vertical-align: top;
+  margin: .35em .15em 0 .1em;
+  transform: translateY(-.05em);
+}
+.hero .lede{
+  font-family:var(--serif);
+  font-size: clamp(18px, 1.7vw, 22px);
+  line-height:1.45;
+  max-width: 36ch;
+  margin-top: clamp(22px, 3vw, 32px);
+  color:#2a1b18;
+}
+.hero .lede em{color:var(--oxblood);}
+.hero .actions{
+  display:flex; align-items:center; gap:24px; flex-wrap:wrap;
+  margin-top: clamp(24px,3vw,36px);
+}
+.btn-primary{
+  display:inline-flex; align-items:center; gap:14px;
+  background:var(--oxblood); color:var(--paper);
+  padding:18px 28px; border-radius:999px;
+  font-family:var(--mono); font-size:11px; letter-spacing:.28em; text-transform:uppercase;
+  transition:background .35s ease, transform .35s ease, box-shadow .35s ease;
+  box-shadow: 0 1px 0 rgba(0,0,0,.08), 0 24px 50px -30px rgba(74,24,34,.6);
+}
+.btn-primary:hover{background:var(--ink); transform:translateY(-2px); box-shadow: 0 1px 0 rgba(0,0,0,.08), 0 30px 60px -28px rgba(0,0,0,.55);}
+.btn-primary .ticket{
+  width:20px; height:14px; border:1px solid currentColor; border-radius:3px;
+  position:relative;
+}
+.btn-primary .ticket::before, .btn-primary .ticket::after{
+  content:""; position:absolute; top:50%; transform:translateY(-50%);
+  width:4px; height:4px; border-radius:50%; background:currentColor;
+}
+.btn-primary .ticket::before{left:-2px;}
+.btn-primary .ticket::after{right:-2px;}
+.btn-ghost{
+  font-family:var(--mono); font-size:11px; letter-spacing:.28em; text-transform:uppercase;
+  color:var(--ink); padding-bottom:6px; border-bottom:1px solid var(--ink);
+  display:inline-flex; align-items:center; gap:10px;
+}
+.btn-ghost:hover{color:var(--oxblood); border-color:var(--oxblood);}
+
+/* hero right column — the playbill card */
+.playbill{
+  position:relative;
+  background:var(--paper-2);
+  padding: 28px 26px 22px;
+  border:1px solid var(--ink);
+  font-family:var(--mono);
+  color:var(--ink);
+  font-size:11px;
+  letter-spacing:.24em;
+  text-transform:uppercase;
+  box-shadow: 8px 8px 0 var(--ink);
+}
+.playbill::before, .playbill::after{
+  content:""; position:absolute; left:-1px; right:-1px; height:6px;
+  background:
+    radial-gradient(circle 4px at 10px 50%, var(--paper) 4px, transparent 4.5px) repeat-x;
+  background-size: 20px 6px;
+}
+.playbill::before{top:-3px;}
+.playbill::after{bottom:-3px;}
+.playbill h4{
+  font-family:var(--serif); font-style:italic; font-weight:500;
+  font-size: 28px; letter-spacing:-.01em; text-transform:none;
+  color:var(--oxblood); margin-bottom: 18px; line-height:1;
+}
+.playbill ul{list-style:none; display:grid; gap:10px;}
+.playbill li{
+  display:flex; justify-content:space-between; align-items:baseline; gap:10px;
+  border-bottom:1px dotted var(--line-2);
+  padding-bottom:8px;
+}
+.playbill li:last-child{border-bottom:0; padding-bottom:0;}
+.playbill li b{font-weight:400;}
+.playbill li span{color:var(--oxblood); font-weight:500;}
+.playbill .stamp{
+  position:absolute; right:-22px; top:-22px;
+  width:96px; height:96px; border-radius:50%;
+  background:var(--oxblood); color:var(--paper);
+  display:grid; place-items:center; text-align:center;
+  font-family:var(--mono); font-size:9px; letter-spacing:.18em; line-height:1.3;
+  transform: rotate(8deg);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+.playbill .stamp b{display:block; font-family:var(--serif); font-style:italic; font-size:22px; font-weight:500; letter-spacing:0; margin-top:2px;}
+
+@media (max-width: 880px){
+  .hero .grid{grid-template-columns:1fr;}
+  .hero h1{font-size: clamp(64px, 22vw, 140px);}
+  .playbill{margin-top: 12px;}
+  .playbill .stamp{width:80px; height:80px; right:-10px; top:-30px;}
+}
+
+/* perforation strips (film) */
+.perf{
+  position:absolute; top:0; bottom:0; width:18px;
+  background:
+    linear-gradient(var(--ink),var(--ink)) center/2px 100% no-repeat,
+    radial-gradient(circle 4px at 50% 50%, var(--paper) 4px, transparent 4.5px) center/18px 24px repeat-y,
+    var(--ink);
+  opacity:.85;
+}
+.perf.l{left:0;}
+.perf.r{right:0;}
+@media (max-width:1100px){.perf{display:none;}}
+
+/* ─────────────────────────  MANIFESTO  ────────────────────── */
+.manifesto{
+  position:relative;
+  padding: clamp(60px, 9vw, 130px) 0 clamp(50px, 8vw, 110px);
+  border-top:1px solid var(--ink);
+  border-bottom:1px solid var(--ink);
+  background:
+    linear-gradient(var(--paper-2), var(--paper-2));
+}
+.manifesto::before{
+  content:""; position:absolute; left:0; right:0; top:6px; height:1px; background:var(--ink); opacity:.4;
+}
+.manifesto::after{
+  content:""; position:absolute; left:0; right:0; bottom:6px; height:1px; background:var(--ink); opacity:.4;
+}
+.manifesto .grid{
+  display:grid; grid-template-columns: 1fr 1.6fr; gap: clamp(24px, 5vw, 80px); align-items:start;
+}
+.manifesto h2{
+  font-size: clamp(40px, 5vw, 72px);
+  line-height: .96;
+  letter-spacing:-.02em;
+}
+.manifesto h2 em{color:var(--oxblood);}
+.manifesto .body{
+  font-family:var(--serif);
+  font-size: clamp(20px, 1.7vw, 24px);
+  line-height: 1.45;
+}
+.manifesto .body p + p{margin-top: 1em;}
+.manifesto .body .drop::first-letter{
+  font-family:var(--serif);
+  font-size: 4.6em; line-height:.85; float:left; padding: 6px 12px 0 0;
+  color:var(--oxblood); font-weight:500;
+}
+.manifesto .signature{
+  font-family:var(--serif); font-style:italic; font-size:28px; color:var(--oxblood);
+  margin-top: 24px;
+}
+.manifesto .signature small{display:block; font-family:var(--mono); font-size:10px; letter-spacing:.28em; text-transform:uppercase; color:var(--ink); margin-top:6px;}
+
+@media (max-width: 880px){
+  .manifesto .grid{grid-template-columns:1fr;}
+}
+
+/* ─────────────────────────  SERVICES  ────────────────────── */
+.services{
+  padding: clamp(70px, 10vw, 140px) 0;
+  position:relative;
+}
+.services .head{
+  display:flex; justify-content:space-between; align-items:end; gap:24px; flex-wrap:wrap;
+  margin-bottom: clamp(40px, 5vw, 64px);
+}
+.services .head h2{
+  font-size: clamp(50px, 7vw, 110px);
+  line-height:.9; letter-spacing:-.02em;
+}
+.services .head h2 em{color:var(--oxblood);}
+.services .head .legend{
+  font-family:var(--mono); font-size:10.5px; letter-spacing:.26em; text-transform:uppercase;
+  display:flex; gap:16px;
+}
+.services .head .legend span{display:flex; align-items:center; gap:8px;}
+.services .head .legend .s{width:18px; height:1px; background:var(--ink);}
+
+.cat{
+  display:grid; grid-template-columns: 240px 1fr; gap: clamp(20px,4vw,60px);
+  padding: clamp(28px,3vw,40px) 0;
+  border-top:1px solid var(--line);
+}
+.cat:last-child{border-bottom:1px solid var(--line);}
+.cat .lhead{position:sticky; top:90px; align-self:start;}
+.cat .num{font-family:var(--mono); font-size:11px; letter-spacing:.28em; color:var(--oxblood);}
+.cat .name{
+  font-family:var(--serif); font-size: clamp(28px, 3.2vw, 42px); line-height:1.05;
+  margin-top: 8px; letter-spacing:-.01em;
+}
+.cat .name em{color:var(--oxblood); font-weight:500;}
+.cat .note{font-family:var(--serif); font-style:italic; font-size:16px; color:#3a2622; margin-top:10px; max-width: 22ch;}
+
+.items{display:grid; gap: 0;}
+.row-item{
+  display:grid; grid-template-columns: 1fr auto; align-items:baseline;
+  gap: 20px;
+  padding: 14px 0;
+  position:relative;
+  border-bottom:1px dotted var(--line-2);
+  transition: padding .3s ease;
+}
+.row-item:hover{padding-left:14px;}
+.row-item:hover .dots{opacity:.4;}
+.row-item .title{
+  font-family:var(--serif); font-size: clamp(20px,1.8vw, 24px); font-weight:500;
+  letter-spacing:-.005em;
+  display:flex; align-items:baseline; gap:14px; flex-wrap:wrap;
+}
+.row-item .desc{
+  display:block; font-family:var(--sans); font-size:13px; color:#3a2622; font-weight:400; letter-spacing:0;
+  margin-top:2px;
+}
+.row-item .price{
+  font-family:var(--mono); font-size:13px; letter-spacing:.06em; color:var(--ink);
+  white-space:nowrap;
+}
+.row-item .price b{font-weight:500;}
+.row-item .price .uah{color:var(--oxblood); margin-left:6px;}
+.row-item .scene{
+  position:absolute; left:-46px; top:14px;
+  font-family:var(--mono); font-size:10px; letter-spacing:.2em; color:var(--gold);
+  opacity:0; transition: opacity .3s ease, transform .3s ease;
+  transform: translateX(-8px);
+}
+.row-item:hover .scene{opacity:1; transform:none;}
+
+@media (max-width: 880px){
+  .cat{grid-template-columns:1fr;}
+  .cat .lhead{position:static;}
+  .row-item .scene{display:none;}
+}
+
+/* ─────────────────────────  CAST  ────────────────────────── */
+.cast{
+  padding: clamp(70px, 10vw, 130px) 0;
+  background: var(--ink);
+  color: var(--paper);
+  position:relative;
+  overflow:hidden;
+}
+.cast::before{
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background:
+    radial-gradient(800px 400px at var(--mx,50%) var(--my,30%), rgba(216,178,119,.18), transparent 60%);
+  transition: background .2s linear;
+}
+.cast .eyebrow{color:var(--gold-soft);}
+.cast h2{
+  color:var(--paper);
+  font-size: clamp(50px, 7vw, 110px);
+  line-height:.9; letter-spacing:-.02em;
+  margin-top: 14px;
+  margin-bottom: 46px;
+}
+.cast h2 em{color:var(--gold-soft);}
+.cast .grid{
+  display:grid; grid-template-columns: repeat(4, 1fr); gap: 28px;
+}
+.star-card{
+  position:relative;
+  border:1px solid rgba(242,234,214,.18);
+  padding: 20px;
+  background: rgba(255,255,255,.02);
+  transition: background .4s ease, transform .4s ease, border-color .4s ease;
+}
+.star-card:hover{background: rgba(216,178,119,.07); border-color: rgba(216,178,119,.4); transform: translateY(-4px);}
+.star-card .portrait{
+  aspect-ratio: 3/4;
+  border:1px solid rgba(242,234,214,.18);
+  background: var(--ink);
+  position:relative; overflow:hidden;
+  margin-bottom: 18px;
+}
+.star-card .portrait svg{width:100%; height:100%;}
+.star-card .role{
+  font-family:var(--mono); font-size:10px; letter-spacing:.28em; text-transform:uppercase;
+  color:var(--gold-soft);
+}
+.star-card .nm{
+  font-family:var(--serif); font-style:italic; font-size: 30px; font-weight:500;
+  line-height:1.02; margin-top:6px; color:var(--paper);
+}
+.star-card .yrs{
+  font-family:var(--mono); font-size:10px; letter-spacing:.24em; color:rgba(242,234,214,.6);
+  margin-top:10px;
+}
+.star-card .badge{
+  position:absolute; top:12px; right:12px;
+  font-family:var(--mono); font-size:9px; letter-spacing:.24em;
+  color:var(--ink); background:var(--gold-soft);
+  padding:5px 8px; border-radius:2px;
+}
+@media (max-width: 1000px){.cast .grid{grid-template-columns:repeat(2,1fr);}}
+@media (max-width: 520px){.cast .grid{grid-template-columns:1fr;}}
+
+/* ─────────────────────────  BOOKING (TICKET)  ────────── */
+.booking{padding: clamp(70px,10vw,140px) 0; position:relative;}
+.booking .grid{
+  display:grid; grid-template-columns: 1.1fr 1fr; gap: clamp(24px, 5vw, 80px); align-items:start;
+}
+.booking h2{
+  font-size: clamp(50px, 6.5vw, 100px); line-height:.92; letter-spacing:-.02em;
+}
+.booking h2 em{color:var(--oxblood);}
+.booking .info{font-family:var(--serif); font-size: clamp(18px,1.4vw,22px); line-height:1.5; max-width:36ch; margin-top:24px;}
+.booking .perks{
+  margin-top: 30px; display:grid; gap: 12px;
+}
+.booking .perks li{
+  list-style:none; display:flex; gap:14px; align-items:flex-start;
+  font-family:var(--sans); font-size:14.5px; color:#2a1b18;
+}
+.booking .perks li::before{
+  content:""; flex:none; width:18px; height:18px; margin-top:3px;
+  background:
+    radial-gradient(circle 2px at 50% 50%, var(--oxblood) 2px, transparent 2.5px),
+    conic-gradient(from 0deg, transparent 0 45deg, var(--oxblood) 45deg 50deg, transparent 50deg 90deg, var(--oxblood) 90deg 95deg, transparent 95deg 135deg, var(--oxblood) 135deg 140deg, transparent 140deg 180deg, var(--oxblood) 180deg 185deg, transparent 185deg 225deg, var(--oxblood) 225deg 230deg, transparent 230deg 270deg, var(--oxblood) 270deg 275deg, transparent 275deg 315deg, var(--oxblood) 315deg 320deg, transparent 320deg 360deg);
+  border-radius:50%;
+  mask: radial-gradient(circle 8px at 50% 50%, #000 8px, transparent 8.5px);
+}
+
+/* the ticket */
+.ticket-form{
+  position:relative;
+  background:var(--paper-2);
+  border:1px solid var(--ink);
+  padding: 30px;
+  box-shadow: 10px 10px 0 var(--ink);
+}
+.ticket-form::before, .ticket-form::after{
+  content:""; position:absolute; left:0; right:0; height:8px;
+  background:
+    radial-gradient(circle 5px at 12px 50%, var(--paper) 5px, transparent 5.5px) repeat-x;
+  background-size: 24px 8px;
+}
+.ticket-form::before{top:-4px;}
+.ticket-form::after{bottom:-4px;}
+
+.ticket-head{
+  display:flex; justify-content:space-between; align-items:flex-start; gap:14px;
+  border-bottom:1px dashed var(--line-2);
+  padding-bottom:18px; margin-bottom:22px;
+}
+.ticket-head .l small{font-family:var(--mono); font-size:10px; letter-spacing:.28em; text-transform:uppercase; color:var(--oxblood); display:block;}
+.ticket-head .l b{font-family:var(--serif); font-style:italic; font-weight:500; font-size:34px; color:var(--ink); display:block; margin-top:4px; line-height:1;}
+.ticket-head .r{text-align:right; font-family:var(--mono); font-size:10px; letter-spacing:.2em; text-transform:uppercase; color:var(--ink);}
+.ticket-head .r b{display:block; font-family:var(--serif); font-style:italic; font-size:22px; letter-spacing:0; color:var(--oxblood); margin-top:2px;}
+
+.fields{display:grid; grid-template-columns: 1fr 1fr; gap: 16px 18px;}
+.field{display:flex; flex-direction:column; gap:6px; position:relative;}
+.field.full{grid-column: 1 / -1;}
+.field label{font-family:var(--mono); font-size:10px; letter-spacing:.24em; text-transform:uppercase; color:var(--ink); opacity:.7;}
+.field input, .field select, .field textarea{
+  font-family:var(--serif); font-size:18px; color:var(--ink);
+  background: transparent;
+  border:0; border-bottom:1px solid var(--ink);
+  padding: 6px 0 8px; outline:none;
+  transition: border-color .3s ease;
+  width:100%;
+}
+.field textarea{font-size:16px; resize:vertical; min-height:80px;}
+.field select{appearance:none; background-image: linear-gradient(45deg, transparent 50%, var(--ink) 50%), linear-gradient(135deg, var(--ink) 50%, transparent 50%); background-position: calc(100% - 12px) 16px, calc(100% - 7px) 16px; background-size: 5px 5px; background-repeat:no-repeat; padding-right:24px;}
+.field input:focus, .field select:focus, .field textarea:focus{border-color: var(--oxblood);}
+.field .err{font-family:var(--mono); font-size:10px; letter-spacing:.2em; color:var(--rouge); margin-top:2px; min-height:12px;}
+
+.submit-row{
+  display:flex; justify-content:space-between; align-items:center; gap:14px;
+  margin-top:22px; padding-top:18px; border-top:1px dashed var(--line-2);
+}
+.submit-row .stub{font-family:var(--mono); font-size:10px; letter-spacing:.26em; text-transform:uppercase; color:var(--ink); opacity:.7;}
+.submit-row .stub b{color:var(--oxblood); letter-spacing:0; font-family:var(--serif); font-style:italic; font-size:18px; font-weight:500;}
+.btn-submit{
+  display:inline-flex; align-items:center; gap:12px;
+  background:var(--ink); color:var(--paper);
+  padding:16px 24px; border-radius:999px;
+  font-family:var(--mono); font-size:11px; letter-spacing:.28em; text-transform:uppercase;
+  transition: background .3s ease, transform .3s ease;
+}
+.btn-submit:hover{background:var(--oxblood); transform:translateY(-2px);}
+.btn-submit .star{color:var(--gold-soft);}
+
+.success{
+  display:none;
+  text-align:center; padding: 30px 10px 10px;
+}
+.success.show{display:block; animation: pop .6s ease;}
+@keyframes pop{from{opacity:0; transform:scale(.96);} to{opacity:1; transform:none;}}
+.success .seal{
+  width:84px; height:84px; border-radius:50%; margin:0 auto 18px;
+  background:var(--oxblood); color:var(--paper);
+  display:grid; place-items:center;
+  font-family:var(--serif); font-style:italic; font-size:36px;
+  transform: rotate(-8deg);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+.success h3{font-family:var(--serif); font-style:italic; font-size:36px; font-weight:500; color:var(--oxblood);}
+.success p{font-family:var(--serif); font-size:18px; line-height:1.5; margin:10px auto 0; max-width:34ch;}
+
+@media (max-width: 880px){
+  .booking .grid{grid-template-columns:1fr;}
+  .fields{grid-template-columns:1fr;}
+}
+
+/* ─────────────────────────  CONTACTS / FOOTER  ───────────── */
+.contacts{
+  background: var(--oxblood);
+  color: var(--paper);
+  padding: clamp(70px,9vw,120px) 0 40px;
+  position:relative;
+}
+.contacts .eyebrow{color:var(--gold-soft);}
+.contacts .grid{
+  display:grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: clamp(20px,4vw,56px);
+  margin-top: 30px;
+}
+.contacts h2{
+  color:var(--paper);
+  font-size: clamp(48px, 6vw, 96px); line-height:.92; letter-spacing:-.02em;
+}
+.contacts h2 em{color:var(--gold-soft);}
+.contacts .col h4{
+  font-family:var(--mono); font-size:10px; letter-spacing:.28em; text-transform:uppercase;
+  font-weight:400; color:var(--gold-soft); margin-bottom:14px;
+}
+.contacts .col p, .contacts .col a, .contacts .col li{
+  font-family:var(--serif); font-size: 21px; line-height:1.4; color:var(--paper);
+}
+.contacts .col li{list-style:none;}
+.contacts .col a:hover{color:var(--gold-soft);}
+.contacts .col .sm{font-family:var(--mono); font-size:11px; letter-spacing:.18em; color: rgba(242,234,214,.7); margin-top:6px; text-transform:uppercase;}
+.contacts .hours{display:grid; gap:6px;}
+.contacts .hours .row{display:flex; justify-content:space-between; gap:14px;}
+
+.foot{
+  margin-top: clamp(50px,7vw,90px);
+  padding-top: 24px;
+  border-top:1px solid rgba(242,234,214,.22);
+  display:flex; justify-content:space-between; align-items:center; gap:18px; flex-wrap:wrap;
+  font-family:var(--mono); font-size:10px; letter-spacing:.24em; text-transform:uppercase;
+  color: rgba(242,234,214,.7);
+}
+
+@media (max-width: 880px){.contacts .grid{grid-template-columns: 1fr 1fr;}}
+@media (max-width: 520px){.contacts .grid{grid-template-columns: 1fr;}}
+
+/* ───────────── decorative SVG ornament ───────────── */
+.orn{display:block; width:120px; height:auto; color:var(--oxblood); margin: 18px 0;}
+
+/* tiny stars sprinkled */
+.spark{position:absolute; pointer-events:none; color:var(--gold); opacity:.5;}
+
+</style>
+</head>
+<body>
+
+<!-- ───── MARQUEE TICKER ───── -->
+<div class="ticker" aria-hidden="true">
+  <div class="track" id="ticker">
+    <!-- duplicated in JS for seamless loop -->
+  </div>
+</div>
+
+<!-- ───── NAV ───── -->
+<header class="nav">
+  <div class="wrap row">
+    <a href="#top" class="brand" aria-label="Beauty Studio Hollywood">
+      <span class="seal">H</span>
+      <span class="word">
+        <b>Hollywood</b>
+        <small>Beauty Studio · ZP</small>
+      </span>
+    </a>
+    <nav class="menu" aria-label="Головне меню">
+      <a href="#manifest">Студія</a>
+      <a href="#services">Афіша</a>
+      <a href="#cast">Майстри</a>
+      <a href="#book">Запис</a>
+      <a href="#contacts">Контакти</a>
+    </nav>
+    <a class="cta" href="#book">
+      <span>Забронювати</span>
+      <span class="arrow"></span>
+    </a>
+  </div>
+</header>
+
+<!-- ───── HERO ───── -->
+<section class="hero" id="top">
+  <div class="perf l" aria-hidden="true"></div>
+  <div class="perf r" aria-hidden="true"></div>
+  <div class="wrap">
+
+    <div class="meta-top reveal">
+      <div class="l">
+        <span>Est. MMXVIII</span>
+        <span>Zaporizhzhia · UA</span>
+      </div>
+      <div class="r">
+        <span>Сезон / Весна 26</span>
+        <span>Прем’єра щодня</span>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div>
+        <h1 class="reveal">
+          Holly<span class="star">★</span>wood
+          <span class="it">b&shy;eauty&nbsp;studio</span>
+        </h1>
+
+        <p class="lede reveal d2">
+          Салон, де ви — <em>у головній ролі</em>. Локальний дім догляду в&nbsp;Запоріжжі: руки майстрів,
+          тиша лампи, аромат камелії — і світло, що падає тільки на&nbsp;вас.
+        </p>
+
+        <div class="actions reveal d3">
+          <a href="#book" class="btn-primary">
+            <span class="ticket" aria-hidden="true"></span>
+            Забронювати сеанс
+          </a>
+          <a href="#services" class="btn-ghost">Подивитись афішу →</a>
+        </div>
+      </div>
+
+      <aside class="playbill reveal d4" aria-label="Сьогодні в студії">
+        <span class="stamp"><span><b>сьогодні</b>в&nbsp;ефірі</span></span>
+        <h4>Сьогодні<br/>в&nbsp;студії</h4>
+        <ul>
+          <li><b>Манікюр &amp; гель</b><span>від 750 ₴</span></li>
+          <li><b>Стрижка &amp; укладка</b><span>від 900 ₴</span></li>
+          <li><b>Архітектура брів</b><span>від 550 ₴</span></li>
+          <li><b>Ламінація вій</b><span>від 1 100 ₴</span></li>
+          <li><b>Догляд обличчя</b><span>від 1 400 ₴</span></li>
+        </ul>
+      </aside>
+    </div>
+
+  </div>
+</section>
+
+<!-- ───── MANIFESTO ───── -->
+<section class="manifesto" id="manifest">
+  <div class="wrap">
+    <div class="grid">
+      <div class="reveal">
+        <span class="eyebrow">№ 01 <span class="dot"></span> Манiфест</span>
+        <h2>Кожна жінка<br/>заслуговує на&nbsp;власну&nbsp;<em>прем’єру</em>.</h2>
+        <svg class="orn" viewBox="0 0 120 24" fill="none" aria-hidden="true">
+          <path d="M0 12h44M76 12h44" stroke="currentColor" stroke-width="1"/>
+          <path d="M60 4l2.2 5.6L68 12l-5.8 2.4L60 20l-2.2-5.6L52 12l5.8-2.4L60 4z" fill="currentColor"/>
+          <circle cx="46" cy="12" r="1.2" fill="currentColor"/>
+          <circle cx="74" cy="12" r="1.2" fill="currentColor"/>
+        </svg>
+      </div>
+
+      <div class="body reveal d2">
+        <p class="drop">Hollywood&nbsp;— це&nbsp;не&nbsp;про блиск камер, це&nbsp;про <em>тишу між кадрами</em>. Про крісло,
+          у&nbsp;якому світло падає так, як ви любите. Про маленькі ритуали догляду,
+          що&nbsp;повертають вас собі.</p>
+        <p>Ми&nbsp;відкрилися у&nbsp;Запоріжжі у&nbsp;2018&nbsp;році з&nbsp;однією думкою: краса має бути&nbsp;<em>повільною</em>,
+          уважною, написаною на&nbsp;ім’я. Наші майстри&nbsp;— люди, які люблять свою справу до&nbsp;деталей:
+          форма нігтя, нахил брови, температура воску, акорд парфуму на&nbsp;виході.</p>
+        <p>Ви&nbsp;приходите з&nbsp;вулиці&nbsp;— і&nbsp;виходите з&nbsp;відчуттям, що&nbsp;щойно дивились найкращий фільм
+          про&nbsp;себе.</p>
+        <div class="signature">— Олена&nbsp;Грицай, засновниця <small>Founder · Lead Stylist</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───── SERVICES / AFISHA ───── -->
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="head reveal">
+      <div>
+        <span class="eyebrow">№ 02 <span class="dot"></span> Афiша</span>
+        <h2>В&nbsp;головних<br/><em>ролях</em>.</h2>
+      </div>
+      <div class="legend">
+        <span><span class="s"></span> сеанс ~ хв</span>
+        <span><span class="s"></span> ціна ₴</span>
+      </div>
+    </div>
+
+    <!-- category 1: NAILS -->
+    <div class="cat reveal">
+      <div class="lhead">
+        <div class="num">сцена 01</div>
+        <h3 class="name">Манікюр<br/>&amp;&nbsp;<em>педикюр</em></h3>
+        <p class="note">Класика, апаратний, художній. Покриття, що&nbsp;тримається три тижні.</p>
+      </div>
+      <div class="items">
+        <div class="row-item">
+          <span class="scene">01·01</span>
+          <span class="title">Класичний манікюр <span class="desc">з&nbsp;покриттям-базою, корекцією, оливою</span></span>
+          <span class="price"><b>650</b><span class="uah">₴</span></span>
+        </div>
+        <div class="row-item">
+          <span class="scene">01·02</span>
+          <span class="title">Апаратний манікюр + гель-лак <span class="desc">найбільш популярна сцена</span></span>
+          <span class="price"><b>950</b><span class="uah">₴</span></span>
+        </div>
+        <div class="row-item">
+          <span class="scene">01·03</span>
+          <span class="title">Зміцнення гелем + дизайн <span class="desc">до&nbsp;двох пальців у&nbsp;подарунок</span></span>
+          <span class="price"><b>1 250</b><span class="uah">₴</span></span>
+        </div>
+        <div class="row-item">
+          <span class="scene">01·04</span>
+          <span class="title">Класичний педикюр <span class="desc">парафінотерапія включена</span></span>
+          <span class="price"><b>1 100</b><span class="uah">₴</span></span>
+        </div>
+        <div class="row-item">
+          <span class="scene">01·05</span>
+          <span class="title">Комбі-педикюр + покриття <span class="desc">найдовший сеанс у&nbsp;студії</span></span>
+          <span class="price"><b>1 450</b><span class="uah">₴</span></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- category 2: HAIR -->
+    <div class="cat reveal">
+      <div class="lhead">
+        <div class="num">сцена 02</div>
+        <h3 class="name">Волосся<br/><em>&amp;&nbsp;колір</em></h3>
+        <p class="note">Підбираємо форму під рисами обличчя. Жодних шаблонів — лише ваш силует.</p>
+      </div>
+      <div class="items">
+        <div class="row-item">
+          <span class="scene">02·01</span>
+          <span class="title">Жіноча стрижка + укладка <span class="desc">консультація &amp; форма під структуру волосся</span></span>
+          <span class="price"><b>900</b><span class="uah">₴</span></span>
+        </div>
+        <div class="row-item">
+          <span class="scene">02·02</span>
+          <span class="title">Дитяча стрижка <span class="desc">до&nbsp;12 років, з&nbsp;іграшкою</span></span>
+          <span class="price"><b>400</b><span class="uah">₴</span></span>
+        </div>
+        <div class="row-item">
+          <span class="scene">02·03</span>
+          <span class="title">Фарбування одним тоном <span class="desc">фарба Wella, Estel, L’Oréal</span></span>
+          <span class="price"><b>1 600</b><span class="uah">₴</span></span>
+        </div>
+        <div class="row-item">
+          <span class="scene">02·04</span>
+          <span class="title">Складне фарбування &middot; AirTouch / шатуш <span class="desc">авторська техніка студії</span></span>
+          <span class="price"><b>3 800</b><span class="uah">₴</span></span>
+        </div>
+        <div class="row-item">
+          <span class="scene">02·05</span>
+          <span class="title">Ботокс / нанопластика <span class="desc">відновлення довжини</span></span>
+          <span class="price"><b>2 400</b><span class="uah">₴</span></span>
+        </div>
+        <div class="row-item">
+          <span class="scene">02·06</span>
+          <span class="title">Весільна / вечірня укладка <span class="desc">з&nbsp;виїздом — за&nbsp;домовленістю</span></span>
+          <span class="price"><b>1 800</b><span class="uah">₴</span></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- category 3: BROWS / LASHES -->
+    <div class="cat reveal">
+      <div class="lhead">
+        <div class="num">сцена 03</div>
+        <h3 class="name">Брови<br/>&amp;&nbsp;<em>вії</em></h3>
+        <p class="note">Архітектура під форму обличчя. Ламінація з&nbsp;кератином, що&nbsp;не&nbsp;ламає волосок.</p>
+      </div>
+      <div class="items">
+        <div class="row-item">
+          <span class="scene">03·01</span>
+          <span class="title">Архітектура брів + фарбування <span class="desc">фарба або хна на&nbsp;вибір</span></span>
+          <span class="price"><b>550</b><span class="uah">₴</span></span>
+        </div>
+        <div class="row-item">
+          <span class="scene">03·02</span>
+          <span class="title">Ламінація брів <span class="desc">3 тижні бездоганної форми</span></span>
+          <span class="price"><b>700</b><span class="uah">₴</span></span>
+        </div>
+        <div class="row-item">
+          <span class="scene">03·03</span>
+          <span class="title">Ламінація вій + фарбування <span class="desc">ефект «свого, але кращого»</span></span>
+          <span class="price"><b>1 100</b><span class="uah">₴</span></span>
+        </div>
+        <div class="row-item">
+          <span class="scene">03·04</span>
+          <span class="title">Нарощення вій · класика <span class="desc">м’який ефект «спросоння»</span></span>
+          <span class="price"><b>1 200</b><span class="uah">₴</span></span>
+        </div>
+        <div class="row-item">
+          <span class="scene">03·05</span>
+          <span class="title">Нарощення вій · 2D–3D об’єм <span class="desc">для&nbsp;червоної доріжки</span></span>
+          <span class="price"><b>1 500</b><span class="uah">₴</span></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- category 4: COSMETOLOGY -->
+    <div class="cat reveal">
+      <div class="lhead">
+        <div class="num">сцена 04</div>
+        <h3 class="name">Косметологія<br/><em>&amp;&nbsp;догляд</em></h3>
+        <p class="note">Лише сертифіковані бренди. Ультразвук, чистка, пілінги, доглядові ритуали.</p>
+      </div>
+      <div class="items">
+        <div class="row-item">
+          <span class="scene">04·01</span>
+          <span class="title">Експрес-догляд обличчя <span class="desc">45 хв · ідеально перед подією</span></span>
+          <span class="price"><b>1 400</b><span class="uah">₴</span></span>
+        </div>
+        <div class="row-item">
+          <span class="scene">04·02</span>
+          <span class="title">Глибока чистка + ультразвук <span class="desc">авторський протокол студії</span></span>
+          <span class="price"><b>2 200</b><span class="uah">₴</span></span>
+        </div>
+        <div class="row-item">
+          <span class="scene">04·03</span>
+          <span class="title">Хімічний пілінг <span class="desc">мигдальний, молочний, ретиноєвий</span></span>
+          <span class="price"><b>1 900</b><span class="uah">₴</span></span>
+        </div>
+        <div class="row-item">
+          <span class="scene">04·04</span>
+          <span class="title">Альгінатна маска + масаж <span class="desc">з&nbsp;ароматерапією</span></span>
+          <span class="price"><b>1 200</b><span class="uah">₴</span></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- category 5: PERMANENT MAKEUP -->
+    <div class="cat reveal">
+      <div class="lhead">
+        <div class="num">сцена 05</div>
+        <h3 class="name">Перманентний<br/><em>макіяж</em></h3>
+        <p class="note">Тонко, природно, по&nbsp;шкірі. Корекція через 30&nbsp;днів — у&nbsp;вартості.</p>
+      </div>
+      <div class="items">
+        <div class="row-item">
+          <span class="scene">05·01</span>
+          <span class="title">Брови · пудровий ефект <span class="desc">включно з&nbsp;корекцією</span></span>
+          <span class="price"><b>3 500</b><span class="uah">₴</span></span>
+        </div>
+        <div class="row-item">
+          <span class="scene">05·02</span>
+          <span class="title">Стрілка / міжвійковий простір <span class="desc">природний акцент</span></span>
+          <span class="price"><b>3 200</b><span class="uah">₴</span></span>
+        </div>
+        <div class="row-item">
+          <span class="scene">05·03</span>
+          <span class="title">Губи · акварель / контур <span class="desc">збагачення кольору</span></span>
+          <span class="price"><b>4 200</b><span class="uah">₴</span></span>
+        </div>
+        <div class="row-item">
+          <span class="scene">05·04</span>
+          <span class="title">Видалення лазером <span class="desc">старий перманент / мікроблейдинг</span></span>
+          <span class="price"><b>900</b><span class="uah">₴</span></span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ───── CAST ───── -->
+<section class="cast" id="cast">
+  <div class="wrap">
+    <span class="eyebrow reveal">№ 03 <span class="dot"></span> Зiрковий склад</span>
+    <h2 class="reveal d1">Майстри,<br/>яким <em>аплодують</em>.</h2>
+
+    <div class="grid">
+      <!-- card 1 -->
+      <article class="star-card reveal d1">
+        <span class="badge">Lead</span>
+        <div class="portrait">
+          <svg viewBox="0 0 120 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+              <linearGradient id="g1" x1="0" x2="0" y1="0" y2="1">
+                <stop offset="0%" stop-color="#4a1822"/>
+                <stop offset="100%" stop-color="#1a0e0c"/>
+              </linearGradient>
+              <pattern id="p1" width="6" height="6" patternUnits="userSpaceOnUse">
+                <circle cx="3" cy="3" r=".6" fill="#d9b277" opacity=".4"/>
+              </pattern>
+            </defs>
+            <rect width="120" height="160" fill="url(#g1)"/>
+            <rect width="120" height="160" fill="url(#p1)"/>
+            <!-- silhouette -->
+            <ellipse cx="60" cy="62" rx="22" ry="26" fill="#e6c8b5"/>
+            <path d="M30 160 Q30 110 60 100 Q90 110 90 160 Z" fill="#e6c8b5"/>
+            <!-- hair -->
+            <path d="M38 50 Q42 28 60 28 Q82 28 84 54 Q84 64 80 66 Q78 50 70 46 Q60 56 46 56 Q40 60 40 70 Q34 64 38 50Z" fill="#1a0e0c"/>
+            <!-- earring -->
+            <circle cx="82" cy="68" r="1.5" fill="#b8893d"/>
+          </svg>
+        </div>
+        <div class="role">Стиліст · колорист</div>
+        <div class="nm">Олена&nbsp;Г.</div>
+        <div class="yrs">12 років · засновниця</div>
+      </article>
+
+      <!-- card 2 -->
+      <article class="star-card reveal d2">
+        <span class="badge" style="background:#e6c8b5;">Top</span>
+        <div class="portrait">
+          <svg viewBox="0 0 120 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+              <linearGradient id="g2" x1="0" x2="1" y1="0" y2="1">
+                <stop offset="0%" stop-color="#6a2532"/>
+                <stop offset="100%" stop-color="#1a0e0c"/>
+              </linearGradient>
+            </defs>
+            <rect width="120" height="160" fill="url(#g2)"/>
+            <g stroke="#d9b277" stroke-width=".5" opacity=".25">
+              <line x1="0" y1="20" x2="120" y2="20"/>
+              <line x1="0" y1="40" x2="120" y2="40"/>
+              <line x1="0" y1="60" x2="120" y2="60"/>
+              <line x1="0" y1="80" x2="120" y2="80"/>
+              <line x1="0" y1="100" x2="120" y2="100"/>
+              <line x1="0" y1="120" x2="120" y2="120"/>
+              <line x1="0" y1="140" x2="120" y2="140"/>
+            </g>
+            <ellipse cx="60" cy="64" rx="22" ry="26" fill="#f0d4be"/>
+            <path d="M28 160 Q30 108 60 100 Q92 108 92 160 Z" fill="#f0d4be"/>
+            <!-- short bob hair -->
+            <path d="M38 52 Q40 30 60 30 Q82 30 84 56 Q84 78 76 86 L74 70 Q58 70 50 70 L48 86 Q40 78 38 52Z" fill="#4a1822"/>
+            <circle cx="50" cy="68" r="1.2" fill="#1a0e0c"/>
+            <circle cx="70" cy="68" r="1.2" fill="#1a0e0c"/>
+            <!-- lipstick -->
+            <path d="M55 80 Q60 84 65 80 Q62 86 60 86 Q58 86 55 80Z" fill="#b8893d"/>
+          </svg>
+        </div>
+        <div class="role">Майстер манікюру</div>
+        <div class="nm">Соломія&nbsp;К.</div>
+        <div class="yrs">7 років · художниця</div>
+      </article>
+
+      <!-- card 3 -->
+      <article class="star-card reveal d3">
+        <span class="badge">PRO</span>
+        <div class="portrait">
+          <svg viewBox="0 0 120 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+              <radialGradient id="g3" cx="50%" cy="35%" r="80%">
+                <stop offset="0%" stop-color="#8a2a39"/>
+                <stop offset="100%" stop-color="#1a0e0c"/>
+              </radialGradient>
+            </defs>
+            <rect width="120" height="160" fill="url(#g3)"/>
+            <g fill="#d9b277" opacity=".3">
+              <circle cx="14" cy="14" r="1"/>
+              <circle cx="100" cy="20" r="1.4"/>
+              <circle cx="22" cy="40" r=".8"/>
+              <circle cx="106" cy="60" r="1"/>
+              <circle cx="10" cy="90" r="1.2"/>
+            </g>
+            <ellipse cx="60" cy="64" rx="22" ry="26" fill="#e6c8b5"/>
+            <path d="M28 160 Q30 108 60 100 Q92 108 92 160 Z" fill="#e6c8b5"/>
+            <!-- long hair -->
+            <path d="M34 56 Q36 26 60 26 Q86 26 86 58 Q92 90 90 130 L80 120 Q80 86 76 70 Q60 70 44 70 Q42 86 40 120 L32 130 Q28 90 34 56Z" fill="#3a2018"/>
+            <!-- brows -->
+            <path d="M48 60 Q52 58 56 60" stroke="#1a0e0c" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+            <path d="M64 60 Q68 58 72 60" stroke="#1a0e0c" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="role">Брови · вії · перманент</div>
+        <div class="nm">Дарина&nbsp;Р.</div>
+        <div class="yrs">9 років · ламінація</div>
+      </article>
+
+      <!-- card 4 -->
+      <article class="star-card reveal d4">
+        <span class="badge" style="background:#d9b277;">Cert</span>
+        <div class="portrait">
+          <svg viewBox="0 0 120 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+              <linearGradient id="g4" x1="0" x2="1" y1="0" y2="0">
+                <stop offset="0%" stop-color="#1a0e0c"/>
+                <stop offset="50%" stop-color="#4a1822"/>
+                <stop offset="100%" stop-color="#1a0e0c"/>
+              </linearGradient>
+            </defs>
+            <rect width="120" height="160" fill="url(#g4)"/>
+            <!-- chevrons -->
+            <g stroke="#d9b277" stroke-width=".5" opacity=".18" fill="none">
+              <path d="M0 30 L60 50 L120 30"/>
+              <path d="M0 60 L60 80 L120 60"/>
+              <path d="M0 90 L60 110 L120 90"/>
+              <path d="M0 120 L60 140 L120 120"/>
+            </g>
+            <ellipse cx="60" cy="64" rx="22" ry="26" fill="#f0d4be"/>
+            <path d="M28 160 Q30 108 60 100 Q92 108 92 160 Z" fill="#f0d4be"/>
+            <!-- updo -->
+            <path d="M40 50 Q40 28 60 26 Q82 28 82 50 Q90 46 86 36 Q80 22 60 22 Q40 22 34 36 Q30 46 40 50Z" fill="#2a1610"/>
+            <circle cx="60" cy="20" r="6" fill="#2a1610"/>
+            <!-- glasses -->
+            <circle cx="50" cy="64" r="6" stroke="#1a0e0c" stroke-width="1" fill="none"/>
+            <circle cx="70" cy="64" r="6" stroke="#1a0e0c" stroke-width="1" fill="none"/>
+            <line x1="56" y1="64" x2="64" y2="64" stroke="#1a0e0c" stroke-width="1"/>
+          </svg>
+        </div>
+        <div class="role">Косметологиня</div>
+        <div class="nm">Анна&nbsp;С.</div>
+        <div class="yrs">11 років · мед. освіта</div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ───── BOOKING / TICKET ───── -->
+<section class="booking" id="book">
+  <div class="wrap">
+    <div class="grid">
+      <div>
+        <span class="eyebrow reveal">№ 04 <span class="dot"></span> Запис</span>
+        <h2 class="reveal d1">Заброньовуйте<br/>свій&nbsp;<em>сеанс</em>.</h2>
+        <p class="info reveal d2">Заповніть талон&nbsp;— ми передзвонимо протягом 15 хвилин,
+          підтвердимо час та&nbsp;запропонуємо майстра, у&nbsp;якого ви&nbsp;закохаєтесь з&nbsp;першого&nbsp;кадру.</p>
+        <ul class="perks reveal d3">
+          <li>Безкоштовне скасування за&nbsp;3&nbsp;години до&nbsp;сеансу</li>
+          <li>Кава, чай, какао або келих просекко&nbsp;— коштом&nbsp;студії</li>
+          <li>Подарунок при першому візиті&nbsp;— експрес-догляд для&nbsp;рук</li>
+          <li>Накопичувальна знижка від&nbsp;5%&nbsp;до&nbsp;15%</li>
+        </ul>
+      </div>
+
+      <form class="ticket-form reveal d2" id="form" novalidate>
+        <div class="ticket-head">
+          <div class="l">
+            <small>Admit&nbsp;One · Сеанс краси</small>
+            <b>Hollywood</b>
+          </div>
+          <div class="r">
+            <small>Талон №</small>
+            <b id="ticketNo">A-0042</b>
+          </div>
+        </div>
+
+        <div class="fields">
+          <div class="field full">
+            <label for="f-name">Ваше ім’я</label>
+            <input id="f-name" name="name" type="text" placeholder="Софія" required />
+            <div class="err" data-for="name"></div>
+          </div>
+          <div class="field">
+            <label for="f-phone">Телефон</label>
+            <input id="f-phone" name="phone" type="tel" placeholder="+380 ___ ___ __ __" required />
+            <div class="err" data-for="phone"></div>
+          </div>
+          <div class="field">
+            <label for="f-service">Послуга</label>
+            <select id="f-service" name="service" required>
+              <option value="" disabled selected>Оберіть сцену</option>
+              <option>Манікюр &amp; педикюр</option>
+              <option>Волосся &amp; колір</option>
+              <option>Брови &amp; вії</option>
+              <option>Косметологія</option>
+              <option>Перманентний макіяж</option>
+              <option>Комплекс (consult.)</option>
+            </select>
+            <div class="err" data-for="service"></div>
+          </div>
+          <div class="field">
+            <label for="f-date">Бажана дата</label>
+            <input id="f-date" name="date" type="date" required />
+            <div class="err" data-for="date"></div>
+          </div>
+          <div class="field">
+            <label for="f-time">Бажаний час</label>
+            <select id="f-time" name="time" required>
+              <option value="" disabled selected>Оберіть сеанс</option>
+              <option>10:00 — ранкова</option>
+              <option>12:00 — денна</option>
+              <option>14:30 — обідня</option>
+              <option>17:00 — вечірня</option>
+              <option>19:30 — нічна прем’єра</option>
+            </select>
+            <div class="err" data-for="time"></div>
+          </div>
+          <div class="field full">
+            <label for="f-note">Побажання (необов’язково)</label>
+            <textarea id="f-note" name="note" placeholder="Майстер, алергії, побажання щодо кольору…"></textarea>
+          </div>
+        </div>
+
+        <div class="submit-row">
+          <div class="stub">
+            Ряд&nbsp;1 · Місце <b>VIP</b>
+          </div>
+          <button class="btn-submit" type="submit">
+            <span>Забронювати</span>
+            <span class="star">★</span>
+          </button>
+        </div>
+
+        <div class="success" id="success" role="status" aria-live="polite">
+          <div class="seal">✓</div>
+          <h3>Дякуємо!</h3>
+          <p>Ваш талон у&nbsp;нас. Передзвонимо протягом 15&nbsp;хвилин,<br/>щоб підтвердити вашу&nbsp;прем’єру.</p>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ───── CONTACTS ───── -->
+<section class="contacts" id="contacts">
+  <div class="wrap">
+    <span class="eyebrow reveal">№ 05 <span class="dot"></span> Контакти</span>
+    <h2 class="reveal d1">Завітайте<br/>на&nbsp;<em>зйомки</em>.</h2>
+
+    <div class="grid">
+      <div class="col reveal d1">
+        <h4>Студія</h4>
+        <p>м.&nbsp;Запоріжжя<br/>пр.&nbsp;Соборний&nbsp;152, 2&nbsp;поверх</p>
+        <p class="sm">офіс «Sunset Wing» · ліфт&nbsp;ліворуч</p>
+      </div>
+
+      <div class="col reveal d2">
+        <h4>Зв’язок</h4>
+        <p><a href="tel:+380671234567">+38&nbsp;(067)&nbsp;123&nbsp;45&nbsp;67</a></p>
+        <p><a href="/cdn-cgi/l/email-protection#adc5c8c1c1c2edc5c2c1c1d4dac2c2c983d7dd83d8cc"><span class="__cf_email__" data-cfemail="aac2cfc6c6c5eac2c5c6c6d3ddc5c5ce84d0da84dfcb">[email&#160;protected]</span></a></p>
+        <p><a href="https://www.instagram.com/beautystudio.hollywood.zp/" target="_blank" rel="noopener">@beautystudio.hollywood.zp</a></p>
+      </div>
+
+      <div class="col reveal d3">
+        <h4>Розклад прем’єр</h4>
+        <div class="hours">
+          <div class="row"><span>Пн&nbsp;– Пт</span><span>9:00 — 21:00</span></div>
+          <div class="row"><span>Субота</span><span>10:00 — 20:00</span></div>
+          <div class="row"><span>Неділя</span><span>11:00 — 18:00</span></div>
+        </div>
+      </div>
+
+      <div class="col reveal d4">
+        <h4>Парковка &amp; під’їзд</h4>
+        <p>Безкоштовна парковка у&nbsp;дворі.</p>
+        <p>Зупинка тр.&nbsp;«Театральна»&nbsp;— 2&nbsp;хв&nbsp;пішки.</p>
+      </div>
+    </div>
+
+    <div class="foot">
+      <span>© MMXXVI · Beauty Studio Hollywood</span>
+      <span>Made in Zaporizhzhia · з&nbsp;любов’ю</span>
+      <span>Слава&nbsp;Україні</span>
+    </div>
+  </div>
+</section>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+/* ───────────── TICKER ───────────── */
+(function(){
+  const items = [
+    "ЗАПИС ВІДКРИТО · ВЕСНА 2026",
+    "ПРЕМ’ЄРА ЩОДНЯ · ZAPORIZHZHIA",
+    "СОНЯЧНА ЗНИЖКА −10% ДО НЕДІЛІ",
+    "БЕЗКОШТОВНА КАВА · ВІЛЬНИЙ WI-FI",
+    "ВИ — У ГОЛОВНІЙ РОЛІ",
+    "BEAUTY STUDIO · HOLLYWOOD",
+    "ARCHITECTURE · COLOR · CARE"
+  ];
+  const t = document.getElementById('ticker');
+  const html = items.map(x => `<span>★ <em style="font-family:'Cormorant',serif; font-style:italic; letter-spacing:0; text-transform:none; color:#d9b277;">${x}</em></span>`).join("");
+  t.innerHTML = html + html; // duplicate for seamless loop
+})();
+
+/* ───────────── REVEAL ON SCROLL ───────────── */
+(function(){
+  const els = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  els.forEach(el => io.observe(el));
+})();
+
+/* ───────────── CAST SPOTLIGHT ───────────── */
+(function(){
+  const cast = document.querySelector('.cast');
+  if(!cast) return;
+  cast.addEventListener('pointermove', (e) => {
+    const r = cast.getBoundingClientRect();
+    cast.style.setProperty('--mx', ((e.clientX - r.left)/r.width*100) + '%');
+    cast.style.setProperty('--my', ((e.clientY - r.top)/r.height*100) + '%');
+  });
+})();
+
+/* ───────────── SMOOTH SCROLL ───────────── */
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', (e) => {
+    const id = a.getAttribute('href');
+    if(id.length < 2) return;
+    const el = document.querySelector(id);
+    if(!el) return;
+    e.preventDefault();
+    const offset = 70;
+    const y = el.getBoundingClientRect().top + window.scrollY - offset;
+    window.scrollTo({ top:y, behavior:'smooth' });
+  });
+});
+
+/* ───────────── TICKET NUMBER & PHONE MASK ───────────── */
+(function(){
+  const n = 'A-' + String(Math.floor(Math.random()*9000+1000));
+  const t = document.getElementById('ticketNo');
+  if(t) t.textContent = n;
+})();
+const phoneInput = document.getElementById('f-phone');
+if(phoneInput){
+  phoneInput.addEventListener('input', () => {
+    let v = phoneInput.value.replace(/\D/g,'').slice(0,12);
+    if(v.startsWith('380')) v = v.slice(3);
+    let out = '+380';
+    if(v.length > 0) out += ' ' + v.slice(0,3);
+    if(v.length > 3) out += ' ' + v.slice(3,6);
+    if(v.length > 6) out += ' ' + v.slice(6,8);
+    if(v.length > 8) out += ' ' + v.slice(8,10);
+    phoneInput.value = out;
+  });
+}
+
+/* ───────────── FORM VALIDATION ───────────── */
+(function(){
+  const form = document.getElementById('form');
+  if(!form) return;
+  const setErr = (name, msg) => {
+    const el = form.querySelector(`.err[data-for="${name}"]`);
+    if(el) el.textContent = msg || '';
+  };
+  const clearAll = () => form.querySelectorAll('.err').forEach(e => e.textContent='');
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    clearAll();
+    let ok = true;
+    const data = new FormData(form);
+    if(!String(data.get('name')||'').trim()){ setErr('name','введіть, будь ласка, ваше ім’я'); ok=false; }
+    const phone = String(data.get('phone')||'').replace(/\D/g,'');
+    if(phone.length < 11){ setErr('phone','перевірте номер телефону'); ok=false; }
+    if(!data.get('service')){ setErr('service','оберіть послугу'); ok=false; }
+    if(!data.get('date')){ setErr('date','оберіть дату'); ok=false; }
+    if(!data.get('time')){ setErr('time','оберіть час'); ok=false; }
+    if(!ok) return;
+
+    // success state
+    form.querySelector('.fields').style.display='none';
+    form.querySelector('.submit-row').style.display='none';
+    form.querySelector('.ticket-head').style.opacity='.55';
+    document.getElementById('success').classList.add('show');
+  });
+})();
+</script>
+</body>
+</html>
